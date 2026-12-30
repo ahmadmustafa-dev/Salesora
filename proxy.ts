@@ -14,7 +14,7 @@ export async function proxy(request: NextRequest) {
   const connectSources = ["'self'"];
   if (supabaseConfig) connectSources.push(supabaseConfig.origin);
 
-  const scriptSrc = ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"];
+  const scriptSrc = ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", "'unsafe-inline'"];
   if (isDev) scriptSrc.push("'unsafe-eval'");
 
   const contentSecurityPolicy = [
