@@ -101,10 +101,11 @@ export default function SignInForm({ nextPath }: { nextPath: string }) {
 
     setIsOAuth(true);
     setMessage("");
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
+        skipBrowserRedirect: false,
       },
     });
     if (error) {
@@ -115,7 +116,16 @@ export default function SignInForm({ nextPath }: { nextPath: string }) {
       } else {
         setMessage("Could not start Google sign-in. Please try again or use email sign-in.");
       }
+      return;
     }
+
+    if (data?.url) {
+      window.location.assign(data.url);
+      return;
+    }
+
+    setIsOAuth(false);
+    setMessage("Could not start Google sign-in. Please try again.");
   }
 
   const canSubmit = mode === "magiclink"
