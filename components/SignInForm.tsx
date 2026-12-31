@@ -4,8 +4,13 @@ import { FormEvent, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import Icon from "@/components/Icon";
 
+type AuthMode = "password" | "magiclink";
+
 export default function SignInForm({ nextPath }: { nextPath: string }) {
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<AuthMode>("password");
+  const [isSignUp, setIsSignUp] = useState(false);
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isOAuth, setIsOAuth] = useState(false);
@@ -18,20 +23,73 @@ export default function SignInForm({ nextPath }: { nextPath: string }) {
       return;
     }
 
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) return;
+
     setIsSubmitting(true);
     setMessage("");
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
-      },
+
+    if (mode === "magiclink") {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: trimmedEmail,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
+        },
+      });
+      setIsSubmitting(false);
+      setMessage(
+        error
+          ? "We could not send a sign-in link. Check the email address or try again later."
+          : "If this email can sign in, a secure link will arrive shortly. Check your inbox."
+      );
+      return;
+    }
+
+    if (password.length < 6) {
+      setIsSubmitting(false);
+      setMessage("Password must be at least 6 characters.");
+      return;
+    }
+
+    if (isSignUp) {
+      const { data, error } = await supabase.auth.signUp({
+        email: trimmedEmail,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
+        },
+      });
+      setIsSubmitting(false);
+      if (error) {
+        setMessage(error.message || "Could not create account. Try again.");
+        return;
+      }
+      if (data.session) {
+        window.location.href = nextPath;
+        return;
+      }
+      setMessage("Account created. Check your email to confirm your account, then sign in.");
+      return;
+    }
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email: trimmedEmail,
+      password,
     });
     setIsSubmitting(false);
-    setMessage(
-      error
-        ? "We could not send a sign-in link. Check the email address or try again later."
-        : "If this email can sign in, a secure link will arrive shortly. Check your inbox.",
-    );
+    if (error) {
+      const msg = (error.message || "").toLowerCase();
+      if (msg.includes("invalid login credentials")) {
+        setMessage("Incorrect email or password. If you don't have an account yet, click “Create account”.");
+      } else if (msg.includes("email not confirmed")) {
+        setMessage("Please confirm your email first, then sign in.");
+      } else {
+        setMessage(error.message || "Could not sign in. Try again.");
+      }
+      return;
+    }
+
+    window.location.href = nextPath;
   }
 
   async function signInWithGoogle() {
@@ -60,31 +118,97 @@ export default function SignInForm({ nextPath }: { nextPath: string }) {
     }
   }
 
+  const canSubmit = mode === "magiclink"
+    ? email.trim().length > 0
+    : email.trim().length > 0 && password.length >= 6;
+
+  const submitLabel = isSubmitting
+    ? (mode === "magiclink" ? "Sending link..." : (isSignUp ? "Creating account..." : "Signing in..."))
+    : (mode === "magiclink" ? "Send sign-in link" : (isSignUp ? "Create account" : "Sign in with email"));
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-        Work email
-      </label>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        autoComplete="email"
-        required
-        maxLength={254}
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
-        placeholder="you@company.com"
-      />
+      <div className="flex gap-2 rounded-lg bg-slate-100 p-1 text-xs font-medium">
+        <button
+          type="button"
+          onClick={() => { setMode("password"); setMessage(""); }}
+          className={`flex-1 rounded-md px-3 py-2 transition ${mode === "password" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}
+        >
+          Email & password
+        </button>
+        <button
+          type="button"
+          onClick={() => { setMode("magiclink"); setMessage(""); }}
+          className={`flex-1 rounded-md px-3 py-2 transition ${mode === "magiclink" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}
+        >
+          Magic link
+        </button>
+      </div>
+
+      <div>
+        <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+          Work email
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          maxLength={254}
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+          placeholder="you@company.com"
+        />
+      </div>
+      {mode === "password" && (
+        <div>
+          <div className="flex items-center justify-between">
+            <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+              Password
+            </label>
+            <button
+              type="button"
+              onClick={() => { setIsSignUp((v) => !v); setMessage(""); }}
+              className="text-xs font-medium text-brand-700 hover:text-brand-800"
+            >
+              {isSignUp ? "Have an account? Sign in" : "Create account"}
+            </button>
+          </div>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete={isSignUp ? "new-password" : "current-password"}
+            required
+            minLength={6}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+            placeholder={isSignUp ? "Create a password (min 6 chars)" : "Enter your password"}
+          />
+        </div>
+      )}
+
       <button
         type="submit"
-        disabled={isSubmitting || !email.trim()}
+        disabled={isSubmitting || !canSubmit}
         className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isSubmitting ? "Sending link..." : "Send sign-in link"}
+        {submitLabel}
         {!isSubmitting && <Icon name="arrowRight" size={16} />}
       </button>
+
+      {mode === "password" && (
+        <p className="text-center text-xs text-slate-500">
+          {isSignUp ? "Already using Salesora?" : "No password yet?"}{" "}
+          <button type="button" onClick={() => { setIsSignUp((v) => !v); setMessage(""); }} className="font-medium text-brand-700 hover:text-brand-800">
+            {isSignUp ? "Sign in" : "Create an account"}
+          </button>
+        </p>
+      )}
+
       <p className="min-h-5 text-sm text-slate-600" role="status" aria-live="polite">
         {message}
       </p>

@@ -43,8 +43,8 @@ export default function InsightsClient() {
   const objectionsCount = allInsights.filter((i) => i.type === "objection").length;
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-6">
-      <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid gap-3 sm:grid-cols-3">
+    <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-6">
+      <motion.div variants={staggerContainer} initial={false} animate="visible" className="grid gap-3 sm:grid-cols-3">
         <motion.div variants={hoverScale}>
           <Card className="p-4">
             <p className="text-xs font-medium text-slate-500">Distinct themes</p>
@@ -65,7 +65,7 @@ export default function InsightsClient() {
         </motion.div>
       </motion.div>
 
-      <motion.div variants={slideUp} initial="hidden" animate="visible" className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <motion.div variants={slideUp} initial={false} animate="visible" className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card
           title="Voice of customer"
           subtitle="Aggregated live across open and closed deals"
@@ -83,7 +83,7 @@ export default function InsightsClient() {
             </select>
           }
         >
-          <motion.div variants={slideUp} initial="hidden" animate="visible" className="mb-4 flex flex-wrap gap-1.5">
+          <motion.div variants={slideUp} initial={false} animate="visible" className="mb-4 flex flex-wrap gap-1.5">
             {TYPES.map((type) => (
               <motion.button
                 key={type}
@@ -97,7 +97,7 @@ export default function InsightsClient() {
             ))}
           </motion.div>
 
-          <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-3">
+          <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-3">
             {filteredInsights.map((insight) => (
               <motion.div key={insight.id} variants={hoverScale} className="flex items-start justify-between gap-4 rounded-lg border border-slate-200 p-4">
                 <div>
@@ -123,7 +123,7 @@ export default function InsightsClient() {
         </Card>
 
         <Card title="Win/loss learning loop" subtitle="Closed outcomes vs. open-deal watch items">
-          <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-3">
+          <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-3">
             {patterns.map((pattern) => (
               <motion.div key={`${pattern.direction}-${pattern.pattern}`} variants={hoverScale} className="rounded-lg border border-slate-200 p-4">
                 <div className="flex items-center justify-between gap-3">

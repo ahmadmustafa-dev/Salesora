@@ -43,7 +43,7 @@ export function LandingMobileNav() {
           transition={{ duration: 0.2 }}
           className="absolute inset-x-0 top-full border-b border-slate-200 bg-white px-5 py-4 shadow-lg"
         >
-          <motion.nav variants={staggerContainer} initial="hidden" animate="visible" className="flex flex-col gap-1" aria-label="Mobile navigation">
+          <motion.nav variants={staggerContainer} initial={false} animate="visible" className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
               <motion.a key={link.href} {...hoverScale} href={link.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
                 {link.label}
@@ -105,7 +105,7 @@ export function LandingPricing() {
   const [annual, setAnnual] = useState(true);
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible">
+    <motion.div variants={slideUp} initial={false} animate="visible">
       <div className="mt-7 flex items-center justify-center gap-3">
         <span className={`text-xs font-medium ${!annual ? "text-slate-900" : "text-slate-500"}`}>Monthly</span>
         <motion.button
@@ -128,7 +128,7 @@ export function LandingPricing() {
         </span>
       </div>
 
-      <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
+      <motion.div variants={staggerContainer} initial={false} animate="visible" className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
         {PLANS.map((plan) => {
           const price = plan.monthly === null ? "Let’s talk" : `$${annual ? plan.annual : plan.monthly}`;
           const cadence = plan.monthly === null ? "" : annual ? "/ month, billed annually" : "/ month";
@@ -158,9 +158,9 @@ export function LandingPricing() {
               </motion.a>
               <div className="my-6 border-t border-slate-200" />
               <p className="text-xs font-semibold text-slate-700">Proposed plan includes</p>
-              <motion.ul variants={staggerContainer} initial="hidden" animate="visible" className="mt-4 space-y-3">
+              <motion.ul variants={staggerContainer} initial={false} animate="visible" className="mt-4 space-y-3">
                 {plan.features.map((feature) => (
-                  <motion.li key={feature} variants={listItem} initial="hidden" animate="visible" className="flex gap-2.5 text-xs leading-5 text-slate-600">
+                  <motion.li key={feature} variants={listItem} initial={false} animate="visible" className="flex gap-2.5 text-xs leading-5 text-slate-600">
                     <CheckMark /> <span>{feature}</span>
                   </motion.li>
                 ))}
@@ -196,7 +196,7 @@ export function LandingFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="mx-auto mt-10 max-w-3xl divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+    <motion.div variants={staggerContainer} initial={false} animate="visible" className="mx-auto mt-10 max-w-3xl divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
       {FAQS.map((item, index) => {
         const isOpen = openIndex === index;
         return (

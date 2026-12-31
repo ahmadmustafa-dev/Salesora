@@ -17,8 +17,8 @@ export default function OverviewClient() {
   const barBase = Math.max(1, metrics.openPipeline);
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-6">
-      <motion.div variants={slideUp} initial="hidden" animate="visible" className="flex flex-wrap items-end justify-between gap-4">
+    <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-6">
+      <motion.div variants={slideUp} initial={false} animate="visible" className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-brand-600">Revenue command center</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Overview</h1>
@@ -40,7 +40,7 @@ export default function OverviewClient() {
         </div>
       </motion.div>
 
-      <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.div variants={staggerContainer} initial={false} animate="visible" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
             label: "Open pipeline",
@@ -73,14 +73,14 @@ export default function OverviewClient() {
         ))}
       </motion.div>
 
-      <motion.div variants={slideUp} initial="hidden" animate="visible" className="grid gap-6 lg:grid-cols-[1.55fr_1fr]">
+      <motion.div variants={slideUp} initial={false} animate="visible" className="grid gap-6 lg:grid-cols-[1.55fr_1fr]">
         <Card
           title="Open deals prioritized by risk"
           subtitle="Click any deal to edit stage, committee coverage, or next steps"
           action={<Badge tone="brand">{openSorted.length} open</Badge>}
         >
           {openSorted.length ? (
-            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-3">
+            <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-3">
               {openSorted.map((deal) => {
                 const label = riskLabel(deal.risk.score);
                 const topReason = deal.risk.factors[0]?.factor ?? "No material risks detected";
@@ -111,9 +111,9 @@ export default function OverviewClient() {
         </Card>
 
         <Card title="Forecast scenarios" subtitle="Three outcomes from your active pipeline">
-          <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-5">
+          <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-5">
             {metrics.scenarios.map((scenario) => (
-              <motion.div key={scenario.name} variants={listItem} initial="hidden" animate="visible">
+              <motion.div key={scenario.name} variants={listItem} initial={false} animate="visible">
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-medium capitalize text-slate-700">{scenario.name}</p>
                   <p className="font-semibold text-slate-900">{formatCompactCurrency(scenario.amount)}</p>
@@ -137,17 +137,17 @@ export default function OverviewClient() {
         </Card>
       </motion.div>
 
-      <motion.div variants={slideUp} initial="hidden" animate="visible" className="grid gap-6 lg:grid-cols-2">
+      <motion.div variants={slideUp} initial={false} animate="visible" className="grid gap-6 lg:grid-cols-2">
         <Card
           title="Recent meeting context"
           subtitle={`${meetings.length} meeting${meetings.length === 1 ? "" : "s"} captured in workspace`}
           action={<Link href="/meetings" className="text-xs font-semibold text-brand-700 hover:text-brand-800">Open meetings</Link>}
         >
-          <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-3">
+          <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-3">
             {recentMeetings.map((meeting) => {
               const deal = deals.find((d) => d.id === meeting.dealId);
               return (
-                <motion.div key={meeting.id} variants={listItem} initial="hidden" animate="visible" className="rounded-lg border border-slate-200 p-3.5">
+                <motion.div key={meeting.id} variants={listItem} initial={false} animate="visible" className="rounded-lg border border-slate-200 p-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium text-slate-900">{meeting.title}</p>
                     <Badge tone={meeting.sentiment === "positive" ? "green" : meeting.sentiment === "negative" ? "red" : "slate"}>
@@ -169,7 +169,7 @@ export default function OverviewClient() {
           subtitle="Jump straight to the next workflow"
           action={<Link href="/ask" className="text-xs font-semibold text-brand-700 hover:text-brand-800">Ask context</Link>}
         >
-          <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid gap-3 sm:grid-cols-2">
+          <motion.div variants={staggerContainer} initial={false} animate="visible" className="grid gap-3 sm:grid-cols-2">
             {[
               { href: "/discover", title: "Target accounts", value: `${leads.length} leads`, note: `${leads.filter((l) => l.reviewed).length} reviewed` },
               { href: "/outreach", title: "Multi-channel drafts", value: "Sequences", note: "Build & edit cadences" },

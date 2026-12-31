@@ -100,8 +100,8 @@ export default function SequenceDraft({ initialLeadId }: { initialLeadId?: strin
   }
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-6">
-      <motion.div variants={slideUp} initial="hidden" animate="visible" className="flex flex-wrap items-center justify-between gap-3">
+    <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-6">
+      <motion.div variants={slideUp} initial={false} animate="visible" className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {sequences.map((seq) => (
             <motion.button
@@ -122,7 +122,7 @@ export default function SequenceDraft({ initialLeadId }: { initialLeadId?: strin
       </motion.div>
 
       {showBuilder && (
-        <motion.div variants={slideUp} initial="hidden" animate="visible">
+        <motion.div variants={slideUp} initial={false} animate="visible">
           <Card title="Build a tailored sequence" subtitle="Generate a draft 5-step multi-channel cadence (nothing is sent)">
             <form onSubmit={handleGenerateSequence} className="grid gap-4 md:grid-cols-2">
               <div>
@@ -183,7 +183,7 @@ export default function SequenceDraft({ initialLeadId }: { initialLeadId?: strin
       )}
 
       {activeSequence ? (
-        <motion.div variants={slideUp} initial="hidden" animate="visible">
+        <motion.div variants={slideUp} initial={false} animate="visible">
           <Card
             title={activeSequence.name}
             subtitle={`${activeSequence.targetPersona} · ${activeSequence.steps.length} steps · edit inline or track draft status (nothing is sent)`}
@@ -200,12 +200,12 @@ export default function SequenceDraft({ initialLeadId }: { initialLeadId?: strin
             }
           >
             {copyState !== "idle" && (
-              <motion.p variants={slideUp} initial="hidden" animate="visible" role="status" className={`mb-4 rounded-lg px-3.5 py-3 text-xs ${copyState === "copied" ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>
+              <motion.p variants={slideUp} initial={false} animate="visible" role="status" className={`mb-4 rounded-lg px-3.5 py-3 text-xs ${copyState === "copied" ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>
                 {copyState === "copied" ? "Draft copied to clipboard. Review and personalize before sending." : "Clipboard access was unavailable. Select and copy text manually."}
               </motion.p>
             )}
 
-            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-3">
+            <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-3">
               {activeSequence.steps.map((step, index) => (
                 <motion.div key={step.id} variants={hoverScale} className="flex flex-col gap-3 rounded-lg border border-slate-200 p-4 sm:flex-row sm:gap-4">
                   <div className="flex shrink-0 items-center justify-between sm:w-20 sm:flex-col sm:justify-start sm:text-center">
@@ -261,7 +261,7 @@ export default function SequenceDraft({ initialLeadId }: { initialLeadId?: strin
               ))}
             </motion.div>
 
-            <motion.form variants={slideUp} initial="hidden" animate="visible" onSubmit={handleAddStep} className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
+            <motion.form variants={slideUp} initial={false} animate="visible" onSubmit={handleAddStep} className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
               <p className="text-xs font-semibold text-slate-700">Add a step to this sequence</p>
               <div className="mt-3 grid gap-2 sm:grid-cols-[120px_90px_1fr]">
                 <select value={newStep.channel} onChange={(e) => setNewStep({ ...newStep, channel: e.target.value as Channel })} className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs">
@@ -283,7 +283,7 @@ export default function SequenceDraft({ initialLeadId }: { initialLeadId?: strin
           </Card>
         </motion.div>
       ) : (
-        <motion.div variants={slideUp} initial="hidden" animate="visible">
+        <motion.div variants={slideUp} initial={false} animate="visible">
           <Card>
             <p className="py-6 text-center text-sm text-slate-600">No saved sequences yet. Click <strong>New sequence</strong> to generate your first cadence.</p>
           </Card>

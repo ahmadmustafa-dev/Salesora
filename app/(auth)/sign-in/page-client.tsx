@@ -17,12 +17,12 @@ export default function SignInPageClient({
   errorMessage,
 }: SignInPageClientProps) {
   return (
-    <motion.div variants={fadeIn} initial="hidden" animate="visible" className="mx-auto max-w-xl">
-      <motion.section variants={slideUp} initial="hidden" animate="visible" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <motion.div variants={fadeIn} initial={false} animate="visible" className="mx-auto max-w-xl">
+      <motion.section variants={slideUp} initial={false} animate="visible" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Live workspace</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">Sign in to your workspace</h1>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          The sample-data demo remains public. Live workspace access uses a secure email sign-in link and tenant-scoped database policies.
+          The sample-data demo remains public. Sign in with email and password, a magic link, or Google. Your live workspace is protected by tenant-scoped database policies.
         </p>
 
         {errorMessage && (

@@ -89,8 +89,8 @@ export default function PipelineClient() {
   }
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-6">
-      <motion.div variants={slideUp} initial="hidden" animate="visible" className="flex flex-wrap items-center justify-between gap-3">
+    <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-6">
+      <motion.div variants={slideUp} initial={false} animate="visible" className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <motion.div {...hoverScale} className="inline-flex rounded-lg bg-slate-100 p-1">
             <button
@@ -131,7 +131,7 @@ export default function PipelineClient() {
       </motion.div>
 
       {showAdd && (
-        <motion.div variants={slideUp} initial="hidden" animate="visible">
+        <motion.div variants={slideUp} initial={false} animate="visible">
           <Card title="Create a new deal" subtitle="Risk score updates automatically from stage, committee coverage, next steps, and objections">
             <form onSubmit={handleAddDeal} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <input required placeholder="Deal name *" value={newDeal.name} onChange={(e) => setNewDeal({ ...newDeal, name: e.target.value })} className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
@@ -153,7 +153,7 @@ export default function PipelineClient() {
       )}
 
       {view === "board" ? (
-        <motion.div variants={slideUp} initial="hidden" animate="visible" className="overflow-x-auto pb-2">
+        <motion.div variants={slideUp} initial={false} animate="visible" className="overflow-x-auto pb-2">
           <div className="grid min-w-[1100px] grid-cols-6 gap-3">
             {STAGES.map((stage) => {
               const stageDeals = scored.filter((d) => d.stage === stage.value);
@@ -164,7 +164,7 @@ export default function PipelineClient() {
                     <h2 className="text-xs font-semibold text-slate-800">{stage.label}</h2>
                     <span className="text-[11px] font-medium text-slate-500">{stageDeals.length} · {formatCompactCurrency(total)}</span>
                   </div>
-                  <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-2.5">
+                  <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-2.5">
                     {stageDeals.map((deal) => {
                       const isClosed = deal.stage.startsWith("closed");
                       return (
@@ -198,7 +198,7 @@ export default function PipelineClient() {
           </div>
         </motion.div>
       ) : (
-        <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid gap-4 lg:grid-cols-2">
+        <motion.div variants={staggerContainer} initial={false} animate="visible" className="grid gap-4 lg:grid-cols-2">
           {filtered.map((deal) => {
             const isClosed = deal.stage.startsWith("closed");
             const label = isClosed
@@ -289,7 +289,7 @@ export default function PipelineClient() {
 
                     <div>
                       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Buying committee ({deal.committee.length})</p>
-                      <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="mt-2 space-y-2">
+                      <motion.div variants={staggerContainer} initial={false} animate="visible" className="mt-2 space-y-2">
                         {deal.committee.map((member) => (
                           <motion.div key={member.id} variants={hoverScale} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2 text-xs">
                             <div className="min-w-0">
@@ -331,9 +331,9 @@ export default function PipelineClient() {
                     <div>
                       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Next steps</p>
                       {deal.nextSteps.length ? (
-                        <motion.ul variants={staggerContainer} initial="hidden" animate="visible" className="mt-2 space-y-1.5">
+                        <motion.ul variants={staggerContainer} initial={false} animate="visible" className="mt-2 space-y-1.5">
                           {deal.nextSteps.map((step, index) => (
-                            <motion.li key={`${step}-${index}`} variants={listItem} initial="hidden" animate="visible" className="flex items-center justify-between gap-2 rounded-md bg-slate-50 px-3 py-1.5 text-sm text-slate-700">
+                            <motion.li key={`${step}-${index}`} variants={listItem} initial={false} animate="visible" className="flex items-center justify-between gap-2 rounded-md bg-slate-50 px-3 py-1.5 text-sm text-slate-700">
                               <span>• {step}</span>
                               <button type="button" onClick={() => removeNextStep(deal.id, index)} className="text-[11px] font-medium text-emerald-700 hover:underline">
                                 Done
@@ -376,7 +376,7 @@ export default function PipelineClient() {
                     </button>
 
                     {isExpanded && (
-                      <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                      <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                         <form
                           onSubmit={(e) => {
                             e.preventDefault();

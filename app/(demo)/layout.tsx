@@ -22,7 +22,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
               <Link href="/" className="text-xs font-medium text-brand-700 hover:text-brand-800">Back to landing page</Link>
             </div>
           </header>
-          <motion.main variants={slideUp} initial="hidden" animate="visible" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <motion.main variants={slideUp} initial={false} animate="visible" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             {children}
           </motion.main>
           <footer className="mx-auto max-w-7xl px-4 pb-6 text-center text-[11px] text-slate-400 sm:px-6 lg:px-8">

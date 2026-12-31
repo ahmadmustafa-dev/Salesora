@@ -115,8 +115,8 @@ export default function LeadExplorer() {
   ];
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-6">
-      <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid gap-3 sm:grid-cols-3">
+    <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-6">
+      <motion.div variants={staggerContainer} initial={false} animate="visible" className="grid gap-3 sm:grid-cols-3">
         {[
           { label: "Accounts in view", value: leads.length, hint: "Persisted locally" },
           { label: "High signal", value: highSignal, hint: "Score 75 or above" },
@@ -134,7 +134,7 @@ export default function LeadExplorer() {
         ))}
       </motion.div>
 
-      <motion.div variants={slideUp} initial="hidden" animate="visible">
+      <motion.div variants={slideUp} initial={false} animate="visible">
         <Card
           title="Qualified leads"
           subtitle="Filter, add buyers, convert accounts into pipeline deals, or launch an outreach draft"
@@ -149,7 +149,7 @@ export default function LeadExplorer() {
           }
         >
           {showAddForm && (
-            <motion.form variants={slideUp} initial="hidden" animate="visible" onSubmit={handleAddLead} className="mb-5 rounded-xl border border-brand-200 bg-brand-50/40 p-4">
+            <motion.form variants={slideUp} initial={false} animate="visible" onSubmit={handleAddLead} className="mb-5 rounded-xl border border-brand-200 bg-brand-50/40 p-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-slate-900">New prospect account</h3>
                 <button type="button" onClick={() => setShowAddForm(false)} className="text-slate-500 hover:text-slate-800" aria-label="Close form">
@@ -216,7 +216,7 @@ export default function LeadExplorer() {
           </div>
 
           {notice && (
-            <motion.div variants={slideUp} initial="hidden" animate="visible" role="status" className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-brand-100 bg-brand-50 px-3.5 py-3 text-xs text-brand-800">
+            <motion.div variants={slideUp} initial={false} animate="visible" role="status" className="mb-4 flex items-start justify-between gap-3 rounded-lg border border-brand-100 bg-brand-50 px-3.5 py-3 text-xs text-brand-800">
               <span className="flex flex-wrap items-center gap-2">
                 {notice}
                 {notice.includes("pipeline deal") && (
@@ -241,11 +241,11 @@ export default function LeadExplorer() {
                   <th scope="col" className="pb-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <motion.tbody variants={staggerContainer} initial="hidden" animate="visible" className="divide-y divide-slate-100">
+              <motion.tbody variants={staggerContainer} initial={false} animate="visible" className="divide-y divide-slate-100">
                 {filtered.map((lead) => {
                   const isReviewed = Boolean(lead.reviewed);
                   return (
-                    <motion.tr key={lead.id} variants={listItem} initial="hidden" animate="visible" className="transition hover:bg-slate-50/80">
+                    <motion.tr key={lead.id} variants={listItem} initial={false} animate="visible" className="transition hover:bg-slate-50/80">
                       <td className="py-4 pr-4">
                         <p className="font-medium text-slate-800">{lead.name}</p>
                         <p className="mt-0.5 text-xs text-slate-500">{lead.title}</p>
@@ -292,7 +292,7 @@ export default function LeadExplorer() {
               </motion.tbody>
             </table>
             {filtered.length === 0 && (
-              <motion.div variants={slideUp} initial="hidden" animate="visible" className="py-10 text-center">
+              <motion.div variants={slideUp} initial={false} animate="visible" className="py-10 text-center">
                 <p className="text-sm font-medium text-slate-700">No leads match this view</p>
                 <p className="mt-1 text-xs text-slate-500">Try another search or clear the filter.</p>
                 <button type="button" onClick={() => { setQuery(""); setFilter("all"); }} className="mt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">

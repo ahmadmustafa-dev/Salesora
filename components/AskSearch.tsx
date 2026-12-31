@@ -38,8 +38,8 @@ export default function AskSearch() {
   }
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-5">
-      <motion.div variants={slideUp} initial="hidden" animate="visible">
+    <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-5">
+      <motion.div variants={slideUp} initial={false} animate="visible">
         <Card className="overflow-hidden">
           <div className="mx-auto max-w-3xl py-5 text-center sm:py-9">
             <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700">
@@ -65,7 +65,7 @@ export default function AskSearch() {
               </button>
             </form>
 
-            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="mt-4 flex flex-wrap justify-center gap-1.5">
+            <motion.div variants={staggerContainer} initial={false} animate="visible" className="mt-4 flex flex-wrap justify-center gap-1.5">
               {sourceFilters.map((type) => (
                 <motion.button key={type} {...hoverScale} type="button" onClick={() => (searched ? runSearch(question, type) : setFilterType(type))} className={`rounded-full px-3 py-1 text-xs font-medium transition ${filterType === type ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>
                   {type}
@@ -73,7 +73,7 @@ export default function AskSearch() {
               ))}
             </motion.div>
 
-            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="mt-4 flex flex-wrap justify-center gap-2">
+            <motion.div variants={staggerContainer} initial={false} animate="visible" className="mt-4 flex flex-wrap justify-center gap-2">
               {suggestions.map((suggestion) => (
                 <motion.button key={suggestion} {...hoverScale} type="button" onClick={() => runSearch(suggestion, filterType)} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 transition hover:border-brand-200 hover:text-brand-700">
                   {suggestion}
@@ -87,9 +87,9 @@ export default function AskSearch() {
       <div role="status" aria-live="polite">
         {searched && (
           results.length ? (
-            <motion.div variants={slideUp} initial="hidden" animate="visible">
+            <motion.div variants={slideUp} initial={false} animate="visible">
               <Card title="Evidence found" subtitle={`${results.length} matching workspace record${results.length === 1 ? "" : "s"} · verify before acting`}>
-                <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-3">
+                <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-3">
                   {results.map((result) => (
                     <motion.article key={result.id} variants={hoverScale} className="rounded-lg border border-slate-200 p-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -113,7 +113,7 @@ export default function AskSearch() {
               </Card>
             </motion.div>
           ) : (
-            <motion.div variants={slideUp} initial="hidden" animate="visible">
+            <motion.div variants={slideUp} initial={false} animate="visible">
               <div className="rounded-xl border border-slate-200 bg-white p-6 text-center">
                 <p className="text-sm font-medium text-slate-800">No matching evidence</p>
                 <p className="mt-1 text-xs text-slate-500">Try a company name, deal stage, stakeholder, lead, or customer-signal theme.</p>
@@ -123,9 +123,9 @@ export default function AskSearch() {
         )}
       </div>
 
-      <motion.div variants={slideUp} initial="hidden" animate="visible">
+      <motion.div variants={slideUp} initial={false} animate="visible">
         <Card title="Evidence, not guesswork" subtitle="How this workspace search works">
-          <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid gap-3 sm:grid-cols-3">
+          <motion.div variants={staggerContainer} initial={false} animate="visible" className="grid gap-3 sm:grid-cols-3">
             {[
               ["Grounded records", "Searches your current deals, meetings, customer signals, and leads."],
               ["Traceable sources", "Every result identifies its record type and links straight to the page."],

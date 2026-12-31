@@ -76,8 +76,8 @@ export default function MeetingsClient() {
   }
 
   return (
-    <motion.div variants={slideUp} initial="hidden" animate="visible" className="space-y-6">
-      <motion.div variants={slideUp} initial="hidden" animate="visible" className="flex flex-wrap items-center justify-between gap-3">
+    <motion.div variants={slideUp} initial={false} animate="visible" className="space-y-6">
+      <motion.div variants={slideUp} initial={false} animate="visible" className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <input
             value={query}
@@ -105,7 +105,7 @@ export default function MeetingsClient() {
       </motion.div>
 
       {showAdd && (
-        <motion.div variants={slideUp} initial="hidden" animate="visible">
+        <motion.div variants={slideUp} initial={false} animate="visible">
           <Card title="Log a call summary & extracted signal" subtitle="Any extracted voice-of-customer insight automatically feeds into the deal and Insights page">
             <form onSubmit={handleSubmit} className="grid gap-3 md:grid-cols-2">
               <div>
@@ -169,7 +169,7 @@ export default function MeetingsClient() {
       )}
 
       {filtered.length ? (
-        <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-4">
+        <motion.div variants={staggerContainer} initial={false} animate="visible" className="space-y-4">
           {filtered.map((meeting) => {
             const deal = deals.find((item) => item.id === meeting.dealId);
             return (
@@ -208,9 +208,9 @@ export default function MeetingsClient() {
                     {meeting.extractedInsights.length > 0 && (
                       <div>
                         <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Extracted voice of customer</p>
-                        <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="mt-2 space-y-2">
+                        <motion.div variants={staggerContainer} initial={false} animate="visible" className="mt-2 space-y-2">
                           {meeting.extractedInsights.map((insight) => (
-                            <motion.div key={insight.id} variants={listItem} initial="hidden" animate="visible" className="flex flex-wrap items-start gap-2 text-sm">
+                            <motion.div key={insight.id} variants={listItem} initial={false} animate="visible" className="flex flex-wrap items-start gap-2 text-sm">
                               <Badge tone="brand">{insight.type}</Badge>
                               <span><strong>{insight.theme}</strong> · {insight.detail}</span>
                             </motion.div>
@@ -225,7 +225,7 @@ export default function MeetingsClient() {
           })}
         </motion.div>
       ) : (
-        <motion.div variants={slideUp} initial="hidden" animate="visible">
+        <motion.div variants={slideUp} initial={false} animate="visible">
           <Card>
             <p className="py-6 text-center text-sm text-slate-600">No meetings match your filters.</p>
           </Card>
