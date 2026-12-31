@@ -147,7 +147,7 @@ export default function SignInForm({ nextPath }: { nextPath: string }) {
 
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-          Work email
+          {mode === "magiclink" ? "Work email" : "Email"}
         </label>
         <input
           id="email"
