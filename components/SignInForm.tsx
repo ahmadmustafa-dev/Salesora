@@ -159,7 +159,7 @@ export default function SignInForm({ nextPath }: { nextPath: string }) {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
-          placeholder="yourmail@gmail.com"
+          placeholder={mode === "magiclink" ? "you@company.com" : "yourmail@gmail.com"}
         />
       </div>
       {mode === "password" && (
