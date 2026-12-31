@@ -158,15 +158,15 @@ export function SignOutButton() {
     }
 
     setIsSubmitting(true);
+    setMessage("");
     const { error } = await supabase.auth.signOut();
-    setIsSubmitting(false);
     if (error) {
+      setIsSubmitting(false);
       setMessage("Sign-out failed. Retry or close this browser session.");
       return;
     }
 
-    router.replace("/sign-in");
-    router.refresh();
+    window.location.href = "/sign-in";
   }
 
   return (

@@ -1,6 +1,7 @@
 "use client";
 
 import Nav from "@/components/Nav";
+import { SignOutButton } from "@/components/WorkspaceActions";
 import { motion } from "framer-motion";
 import { slideUp } from "@/lib/animations";
 
@@ -17,6 +18,8 @@ export default function WorkspaceLayout({ children }: { children: React.ReactNod
             </span>
             <span className="h-5 w-px bg-slate-200" />
             <span className="text-xs text-slate-500">PostgreSQL RLS</span>
+            <span className="h-5 w-px bg-slate-200" />
+            <SignOutButton />
           </div>
         </header>
         <motion.main variants={slideUp} initial="hidden" animate="visible" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
